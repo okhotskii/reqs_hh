@@ -20,6 +20,7 @@ def get_vacancy_ids(query, area, pages, per_page, sleep_time):
             break
     return ids
 
+
 def analyze_vacancies(ids, sleep_time):
     key_skills = []
     requirements_words = []
