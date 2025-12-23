@@ -8,8 +8,8 @@ Windows:
 git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
 uv sync
-.venv/Scripts/acticate
-pip install -r requirements.txt
+.venv/Scripts/activate
 python main.py -q "test query"
 ``` 
+
 
