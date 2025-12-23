@@ -12,7 +12,7 @@ uv sync
 python main.py -q "test query"
 ``` 
 
-Linux & MacOS
+Linux & MacOS:
 ```
 git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
@@ -20,5 +20,6 @@ uv sync
 source .venv/bin/activate
 python main.py -q "test query"
 ``` 
+
 
 
