@@ -8,8 +8,7 @@ if __name__ == "__main__":
     ids = []
     for query in args.query:
         print(f"[i] searching vacancies by query: '{query}', region: {args.area}")
-        text = query if args.anywhere else f"NAME:({query})"
-        found = get_vacancy_ids(text, args.area, args.limit, args.sleep)
+        found = get_vacancy_ids(f"NAME:({query})", args.area, args.limit, args.sleep)
         new = [vid for vid in found if vid not in ids]
         ids.extend(new)
         print(f"[i] fetched {len(found)} vacancies id's, {len(new)} new")

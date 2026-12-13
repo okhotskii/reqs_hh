@@ -48,11 +48,7 @@ the same position can be named differently, so `-q` takes several titles separat
 uv run main.py -q "devops, sre, инженер по надежности"
 ```
 
-titles are searched in vacancy titles only. to search in vacancy descriptions too, add `--anywhere`:
-
-```
-uv run main.py -q "devops" --anywhere
-```
+titles are searched in vacancy titles only.
 
 ## note
 
