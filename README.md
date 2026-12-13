@@ -42,7 +42,7 @@ uv run main.py --help
 
 ## several vacancy titles
 
-the same position can be named differently, so `-q` takes several titles. each title is searched separately (`--pages` x `--per_page` vacancies per title), vacancies found by several titles are counted once, key skills of all of them go to one top.
+the same position can be named differently, so `-q` takes several titles. each title is searched separately (`-n` vacancies per title, 100 by default), vacancies found by several titles are counted once, key skills of all of them go to one top.
 
 ```
 uv run main.py -q "devops" "sre" "devops-инженер"

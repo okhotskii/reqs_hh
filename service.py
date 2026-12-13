@@ -28,9 +28,11 @@ def _get_state(url, params=None):
     return json.loads(html.unescape(m.group(1)))
 
 
-def get_vacancy_ids(query, area, pages, per_page, sleep_time):
+def get_vacancy_ids(query, area, limit, sleep_time):
     ids = []
-    for page in range(pages):
+    per_page = min(limit, 100)
+    page = 0
+    while len(ids) < limit:
         url = "https://hh.ru/search/vacancy"
         params = {
             'text': query,
@@ -41,9 +43,10 @@ def get_vacancy_ids(query, area, pages, per_page, sleep_time):
         items = _get_state(url, params).get('vacancySearchResult', {}).get('vacancies', [])
         ids.extend(v['vacancyId'] for v in items if not v.get('@isAdv') and v['vacancyId'] not in ids)
         time.sleep(sleep_time)
-        if not items:
+        if len(items) < per_page:
             break
-    return ids
+        page += 1
+    return ids[:limit]
 
 
 def get_key_skills(ids, sleep_time):
