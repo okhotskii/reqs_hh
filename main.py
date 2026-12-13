@@ -32,6 +32,6 @@ if __name__ == "__main__":
     table.add_column("#", style="dim", justify="right")
     table.add_column("key skill")
     table.add_column("vacancies", justify="right")
-    for i, (skill, count) in enumerate(collections.Counter(key_skills).most_common(15), 1):
+    for i, (skill, count) in enumerate(collections.Counter(key_skills).most_common(10), 1):
         table.add_row(str(i), escape(skill), str(count))
     console.print(table)
