@@ -48,10 +48,10 @@ the same position can be named differently, so `-q` takes several titles. each t
 uv run main.py -q "devops" "sre" "devops-инженер"
 ```
 
-each title is passed to hh.ru search as is, so its query language works: `NAME:(...)` to search in vacancy titles only, quotes for exact phrases, `OR`.
+titles are searched in vacancy titles only. to search in vacancy descriptions too, add `--anywhere`:
 
 ```
-uv run main.py -q "NAME:(devops)" "NAME:(sre)"
+uv run main.py -q "devops" --anywhere
 ```
 
 ## note
