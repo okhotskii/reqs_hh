@@ -11,22 +11,6 @@ uv run main.py -q "инженер технической поддержки, и�
 
 `uv run` creates the virtual environment and installs dependencies on the first run.
 
-### with activated venv
-
-Linux & MacOS:
-```
-uv sync
-source .venv/bin/activate
-python main.py -q "инженер технической поддержки, инженер сопровождения"
-```
-
-Windows (PowerShell):
-```
-uv sync
-.venv\Scripts\Activate.ps1
-python main.py -q "инженер технической поддержки, инженер сопровождения"
-```
-
 ## note
 
 keep `--sleep` reasonable, too frequent requests may get you a captcha.
