@@ -40,6 +40,23 @@ python main.py -q "test query"
 uv run main.py --help
 ```
 
+## several vacancy titles
+
+`-q` is passed to hh.ru search as is, so its query language works: `OR` to combine titles, `NAME:(...)` to search in vacancy titles only, quotes for exact phrases.
+
+```
+uv run main.py -q 'NAME:(devops OR "аналитик данных")'
+```
+
+on windows cmd use double quotes outside and `\"` inside:
+```
+uv run main.py -q "NAME:(devops OR \"аналитик данных\")"
+```
+
+results are one list sorted by relevance, the script takes the first `--pages` x `--per_page` of it and counts key skills over all of them together. titles are not split evenly, so to cover every found vacancy raise `--pages`.
+
+don't separate titles with commas: hh.ru treats them as words that must all be present.
+
 ## note
 
 api.hh.ru answers 403 to requests without an app token, so the script reads public hh.ru pages instead.
