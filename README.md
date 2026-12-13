@@ -1,5 +1,7 @@
 top key skills in hh.ru vacancies for one or several titles of the same position
 
+![demo](demo.gif)
+
 ## clone & run
 
 > [!IMPORTANT]
