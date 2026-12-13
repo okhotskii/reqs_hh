@@ -10,8 +10,6 @@ cd reqs_hh
 uv run main.py -q "аналитик данных, data analyst"
 ```
 
-`uv run` creates the virtual environment and installs dependencies on the first run.
-
 ## note
 
 keep `--sleep` reasonable, too frequent requests may get you a captcha.
