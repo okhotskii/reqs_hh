@@ -3,23 +3,39 @@
 > [!IMPORTANT]
 > you have to have uv installed to run the script with these commands
 
-Windows:
 ```
 git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
+uv run main.py -q "test query"
+```
+
+`uv run` creates the virtual environment and installs dependencies on the first run.
+
+### with activated venv
+
+Windows (PowerShell):
+```
 uv sync
-.venv/Scripts/activate
+.venv\Scripts\Activate.ps1
 python main.py -q "test query"
-``` 
+```
+
+Windows (cmd):
+```
+uv sync
+.venv\Scripts\activate.bat
+python main.py -q "test query"
+```
 
 Linux & MacOS:
 ```
-git clone https://github.com/okhotskii/reqs_hh.git
-cd reqs_hh
 uv sync
 source .venv/bin/activate
 python main.py -q "test query"
-``` 
+```
 
+## options
 
-
+```
+uv run main.py --help
+```
