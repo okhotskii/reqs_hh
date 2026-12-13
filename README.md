@@ -27,23 +27,6 @@ uv sync
 python main.py -q "test query"
 ```
 
-## options
-
-```
-uv run main.py --help
-```
-
-## several vacancy titles
-
-the same position can be named differently, so `-q` takes several titles separated by commas. each title is searched separately (`-n` vacancies per title, 100 by default), vacancies found by several titles are counted once, key skills of all of them go to one top.
-
-```
-uv run main.py -q "devops, sre, инженер по надежности"
-```
-
-titles are searched in vacancy titles only.
-
 ## note
 
-api.hh.ru answers 403 to requests without an app token, so the script reads public hh.ru pages instead.
 keep `--sleep` reasonable, too frequent requests may get you a captcha.
