@@ -9,7 +9,3 @@ git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
 uv run main.py -q "аналитик данных, data analyst"
 ```
-
-## note
-
-keep `--sleep` reasonable, too frequent requests may get you a captcha.
