@@ -27,7 +27,9 @@ if __name__ == "__main__":
         TimeRemainingColumn(),
         console=console,
     ) as progress:
-        key_skills = get_key_skills(progress.track(ids), args.sleep)
+        key_skills, skipped = get_key_skills(progress.track(ids), args.sleep)
+    if skipped:
+        console.print(f"[dim]skipped {skipped} unavailable vacancies")
     table = Table(box=box.SIMPLE_HEAD, header_style="bold")
     table.add_column("#", style="dim", justify="right")
     table.add_column("key skill")

@@ -19,13 +19,12 @@ session.headers.update(HEADERS)
 
 
 def _get_state(url, params=None):
-    resp = session.get(url, params=params)
-    if not resp.ok:
-        raise SystemExit(f"[!] {resp.status_code} {resp.url}")
-    m = STATE_RE.search(resp.text)
-    if not m:
-        raise SystemExit(f"[!] no page state at {resp.url} (captcha or layout change?)")
-    return json.loads(html.unescape(m.group(1)))
+    try:
+        resp = session.get(url, params=params)
+    except requests.RequestException:
+        return None
+    m = STATE_RE.search(resp.text) if resp.ok else None
+    return json.loads(html.unescape(m.group(1))) if m else None
 
 
 def get_vacancy_ids(query, area, limit, sleep_time):
@@ -40,7 +39,10 @@ def get_vacancy_ids(query, area, limit, sleep_time):
             'items_on_page': per_page,
             'page': page
         }
-        items = _get_state(url, params).get('vacancySearchResult', {}).get('vacancies', [])
+        state = _get_state(url, params)
+        if state is None:
+            break
+        items = state.get('vacancySearchResult', {}).get('vacancies', [])
         ids.extend(v['vacancyId'] for v in items if not v.get('@isAdv') and v['vacancyId'] not in ids)
         time.sleep(sleep_time)
         if len(items) < per_page:
@@ -51,9 +53,13 @@ def get_vacancy_ids(query, area, limit, sleep_time):
 
 def get_key_skills(ids, sleep_time):
     key_skills = []
+    skipped = 0
     for vid in ids:
-        url = f"https://hh.ru/vacancy/{vid}"
-        vacancy = _get_state(url).get('vacancyView', {}).get('vacancyFull', {}).get('vacancy', {})
-        key_skills.extend(sk.lower() for sk in vacancy.get('keySkills') or [])
+        state = _get_state(f"https://hh.ru/vacancy/{vid}")
         time.sleep(sleep_time)
-    return key_skills
+        if state is None:
+            skipped += 1
+            continue
+        vacancy = state.get('vacancyView', {}).get('vacancyFull', {}).get('vacancy', {})
+        key_skills.extend(sk.lower() for sk in vacancy.get('keySkills') or [])
+    return key_skills, skipped
