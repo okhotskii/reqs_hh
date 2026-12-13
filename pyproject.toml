@@ -1,7 +1,7 @@
 [project]
 name = "reqs-hh"
 version = "0.1.0"
-description = "Add your description here"
+description = "most common key skills in hh.ru vacancies"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
