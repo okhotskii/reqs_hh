@@ -39,3 +39,8 @@ python main.py -q "test query"
 ```
 uv run main.py --help
 ```
+
+## note
+
+api.hh.ru answers 403 to requests without an app token, so the script reads public hh.ru pages instead.
+keep `--sleep` reasonable, too frequent requests may get you a captcha.
