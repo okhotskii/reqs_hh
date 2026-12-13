@@ -11,19 +11,21 @@ from service import get_vacancy_ids, get_key_skills
 
 
 if __name__ == "__main__":
+    console = Console()
+    width = max(len(query) for query in args.query)
     ids = []
     for query in args.query:
-        print(f"[i] searching vacancies by query: '{query}', region: {args.area}")
         found = get_vacancy_ids(f"NAME:({query})", args.area, args.limit, args.sleep)
         new = [vid for vid in found if vid not in ids]
         ids.extend(new)
-        print(f"[i] fetched {len(found)} vacancies id's, {len(new)} new")
-    print(f"[i] {len(ids)} unique vacancies in total")
+        note = f"{len(found)} vacancies" + (f", {len(new)} new" if len(new) < len(found) else "")
+        console.print(f"{escape(query):<{width}}  [dim]{note}")
     with Progress(
         TextColumn("[dim]collecting key skills"),
         BarColumn(),
         MofNCompleteColumn(),
         TimeRemainingColumn(),
+        console=console,
     ) as progress:
         key_skills = get_key_skills(progress.track(ids), args.sleep)
     table = Table(box=box.SIMPLE_HEAD, header_style="bold")
@@ -32,4 +34,4 @@ if __name__ == "__main__":
     table.add_column("vacancies", justify="right")
     for i, (skill, count) in enumerate(collections.Counter(key_skills).most_common(30), 1):
         table.add_row(str(i), escape(skill), str(count))
-    Console().print(table)
+    console.print(table)
