@@ -4,9 +4,6 @@ top key skills in hh.ru vacancies for one or several titles of the same position
 
 ## clone & run
 
-> [!IMPORTANT]
-> you have to have uv installed to run the script with these commands
-
 ```
 git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
