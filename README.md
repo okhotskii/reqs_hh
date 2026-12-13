@@ -10,7 +10,7 @@ top key skills in hh.ru vacancies for one or several titles of the same position
 ```
 git clone https://github.com/okhotskii/reqs_hh.git
 cd reqs_hh
-uv run main.py -q "инженер технической поддержки, инженер сопровождения"
+uv run main.py -q "аналитик данных, data analyst"
 ```
 
 `uv run` creates the virtual environment and installs dependencies on the first run.

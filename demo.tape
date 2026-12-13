@@ -15,7 +15,7 @@ Enter
 Wait
 Show
 
-Type 'uv run main.py -q "инженер технической поддержки, инженер сопровождения" -n 10'
+Type 'uv run main.py -q "аналитик данных, data analyst" -n 10'
 Sleep 2s
 Enter
 Wait@90s
