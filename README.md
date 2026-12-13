@@ -13,24 +13,17 @@ uv run main.py -q "test query"
 
 ### with activated venv
 
-Windows (PowerShell):
-```
-uv sync
-.venv\Scripts\Activate.ps1
-python main.py -q "test query"
-```
-
-Windows (cmd):
-```
-uv sync
-.venv\Scripts\activate.bat
-python main.py -q "test query"
-```
-
 Linux & MacOS:
 ```
 uv sync
 source .venv/bin/activate
+python main.py -q "test query"
+```
+
+Windows (PowerShell):
+```
+uv sync
+.venv\Scripts\Activate.ps1
 python main.py -q "test query"
 ```
 
